@@ -1,0 +1,26 @@
+[toolchain]
+moc = "2.2.4"
+lintoko = "0.12.0"
+pocket-ic = "16.1.0"
+
+[moc]
+args = [ "-W=M0223,M0236,M0237" ]
+
+[canisters.backend]
+main = "src/backend/main.mo"
+candid = "src/backend/backend.did"
+
+[canisters.backend.migrations]
+chain = "src/backend/migrations"
+
+[canisters.backend.check-stable]
+path = "deployed/backend.most"
+
+[build]
+args = [ "--release" ]
+
+[dependencies]
+core = "2.7.0"
+
+[dev-dependencies]
+test = "2.1.2"

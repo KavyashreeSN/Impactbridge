@@ -1,0 +1,29 @@
+(variant {
+  Init = record {
+    token_symbol = "LICP";
+    token_name = "Local test ICP";
+    decimals = opt (8 : nat8);
+    minting_account = record {
+      owner = principal "ds3lj-coyfo-ccfb4-2iqxb-g2zds-atdtg-uhh5f-vfqa5-i43hc-txnuh-3qe";
+      subaccount = null
+    };
+    transfer_fee = 10_000 : nat;
+    metadata = vec {};
+    initial_balances = vec {
+      record {
+        record {
+          owner = principal "3hin7-ivd26-4xfrg-qpbg6-eswql-pmrif-c3duq-uo4zk-vwlhb-4zimo-rqe";
+          subaccount = null
+        };
+        100_000_000_000 : nat
+      }
+    };
+    archive_options = record {
+      num_blocks_to_archive = 5 : nat64;
+      trigger_threshold = 10 : nat64;
+      cycles_for_archive_creation = opt (0 : nat64);
+      controller_id = principal "ds3lj-coyfo-ccfb4-2iqxb-g2zds-atdtg-uhh5f-vfqa5-i43hc-txnuh-3qe"
+    };
+    feature_flags = opt record { icrc2 = true }
+  }
+})

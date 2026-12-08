@@ -1,0 +1,559 @@
+type TransactionType = 
+ variant {
+   deposit;
+   release;
+ };
+type TransactionStatus = variant {confirmed;};
+type TransactionPageResult = 
+ variant {
+   err: TransactionError;
+   ok: TransactionPage;
+ };
+type TransactionPage = 
+ record {
+   items: vec ProjectTransaction;
+   next: opt nat;
+ };
+type TransactionId = 
+ record {
+   sourceId: nat;
+   transactionType: TransactionType;
+ };
+type TransactionError = 
+ variant {
+   invalidPage;
+   notFound;
+ };
+type Role = 
+ variant {
+   admin;
+   corporate;
+   ngo;
+ };
+type RegistrantRole = 
+ variant {
+   corporate;
+   ngo;
+ };
+type ProposalStatus = 
+ variant {
+   approved;
+   proposed;
+   rejected;
+ };
+type ProposalPageResult = 
+ variant {
+   err: ProjectError;
+   ok: ProposalPage;
+ };
+type ProposalPage = 
+ record {
+   items: vec Proposal;
+   next: opt nat;
+ };
+type Proposal = 
+ record {
+   category: Category;
+   createdAt: int;
+   decision: opt Decision;
+   description: text;
+   end: int;
+   id: nat;
+   location: text;
+   owner: principal;
+   projectId: nat;
+   requestedAmount: nat;
+   start: int;
+   status: ProposalStatus;
+   title: text;
+ };
+type ProjectTransactionResult = 
+ variant {
+   err: TransactionError;
+   ok: ProjectTransaction;
+ };
+type ProjectTransaction = 
+ record {
+   amount: nat;
+   blockIndex: nat;
+   fee: opt nat;
+   id: TransactionId;
+   "principal": principal;
+   projectId: nat;
+   status: TransactionStatus;
+   timestamp: int;
+   transactionType: TransactionType;
+ };
+type ProjectStatus = 
+ variant {
+   active;
+   cancelled;
+   completed;
+ };
+type ProjectPageResult = 
+ variant {
+   err: ProjectError;
+   ok: ProjectPage;
+ };
+type ProjectPage = 
+ record {
+   items: vec Project;
+   next: opt nat;
+ };
+type ProjectOutcome = 
+ variant {
+   err: ProjectError;
+   ok;
+ };
+type ProjectIdResult = 
+ variant {
+   err: ProjectError;
+   ok: nat;
+ };
+type ProjectFundingSummary = 
+ record {
+   completedMilestoneCount: nat;
+   fundingGoal: nat;
+   milestoneCount: nat;
+   projectId: nat;
+   releasedMilestoneCount: nat;
+   remainingAvailableEscrow: nat;
+   totalMilestoneAllocation: nat;
+   totalReleased: nat;
+   totalVerifiedDeposits: nat;
+ };
+type ProjectEscrow = 
+ record {
+   account: EscrowAccount;
+   depositedE8s: nat;
+ };
+type ProjectError = 
+ variant {
+   anonymous;
+   duplicateProposal;
+   invalidAmount;
+   invalidDescription;
+   invalidDuration;
+   invalidLocation;
+   invalidPage;
+   invalidTitle;
+   invalidTransition;
+   limitReached;
+   notCorporate;
+   notFound;
+   notNgo;
+   notOwner;
+   projectNotOpen;
+   proposalAlreadyApproved;
+ };
+type Project = 
+ record {
+   approvedProposalId: opt nat;
+   cancelledAt: opt int;
+   category: Category;
+   completedAt: opt int;
+   createdAt: int;
+   creator: principal;
+   description: text;
+   end: int;
+   fundingGoal: nat;
+   id: nat;
+   location: text;
+   start: int;
+   status: ProjectStatus;
+   title: text;
+   updatedAt: int;
+ };
+type ProfileView = 
+ record {
+   displayName: text;
+   "principal": principal;
+   role: Role;
+ };
+type OverallFundingStatistics = 
+ record {
+   projectCount: nat;
+   remainingAvailableEscrow: nat;
+   totalFundingGoal: nat;
+   totalMilestoneAllocation: nat;
+   totalReleased: nat;
+   totalVerifiedDeposits: nat;
+ };
+type Outcome = 
+ variant {
+   err: AuthError;
+   ok;
+ };
+type MilestoneStatus = 
+ variant {
+   completed;
+   deleted;
+   evidenceRejected;
+   evidenceSubmitted;
+   planApproved;
+   planRejected;
+   proposed;
+   releasePending;
+   releaseRejected;
+   releaseUnresolved;
+   released;
+ };
+type MilestoneReleaseView = 
+ record {
+   blockIndex: nat;
+   milestoneId: nat;
+ };
+type MilestoneReleaseStatus = 
+ variant {
+   pending;
+   prepared;
+   rejected: text;
+   released: nat;
+   unresolved;
+ };
+type MilestoneReleaseResult = 
+ variant {
+   err: MilestoneError;
+   ok: MilestoneReleaseView;
+ };
+type MilestoneRelease = 
+ record {
+   amount: nat;
+   attempt: nat;
+   blockIndex: opt nat;
+   createdAtTime: nat64;
+   destination: principal;
+   fee: opt nat;
+   initiatedAt: int;
+   initiatedBy: principal;
+   ledger: principal;
+   memo: blob;
+   milestoneId: nat;
+   processing: bool;
+   projectId: nat;
+   settledAt: opt int;
+   status: MilestoneReleaseStatus;
+   transferSends: nat;
+ };
+type MilestonePlanDecision = 
+ record {
+   at: int;
+   by: principal;
+   outcome: variant {
+              approved;
+              rejected;
+            };
+   remarks: opt text;
+ };
+type MilestonePaymentStatus = 
+ record {
+   amount: nat;
+   blockIndex: opt nat;
+   fee: opt nat;
+   milestoneId: nat;
+   settledAt: opt int;
+   status: MilestoneStatus;
+ };
+type MilestonePageResult = 
+ variant {
+   err: MilestoneError;
+   ok: MilestonePage;
+ };
+type MilestonePage = 
+ record {
+   items: vec Milestone;
+   next: opt nat;
+ };
+type MilestoneOutcome = 
+ variant {
+   err: MilestoneError;
+   ok;
+ };
+type MilestoneIdResult = 
+ variant {
+   err: MilestoneError;
+   ok: nat;
+ };
+type MilestoneEvidence = 
+ record {
+   details: opt text;
+   references: vec text;
+   submittedAt: int;
+   submittedBy: principal;
+ };
+type MilestoneError = 
+ variant {
+   allocationExceeded;
+   anonymous;
+   badFee: record {expectedFee: nat;};
+   duplicateBlock;
+   duplicateSequence;
+   escrowExceeded;
+   inProgress;
+   insufficientEscrow: record {balance: nat;};
+   invalidAmount;
+   invalidDescription;
+   invalidEvidence;
+   invalidPage;
+   invalidSequence;
+   invalidTitle;
+   invalidTransition;
+   ledgerError: record {
+                  code: nat;
+                  message: text;
+                };
+   ledgerNotConfigured;
+   limitReached;
+   notCorporate;
+   notFound;
+   notNgo;
+   notOwner;
+   projectNotOpen;
+   proposalNotApproved;
+   temporarilyUnavailable;
+   unresolved;
+ };
+type Milestone = 
+ record {
+   amount: nat;
+   createdAt: int;
+   description: text;
+   evidence: opt MilestoneEvidence;
+   evidenceDecision: opt EvidenceDecision;
+   id: nat;
+   planDecision: opt MilestonePlanDecision;
+   projectId: nat;
+   proposalId: nat;
+   sequence: nat;
+   status: MilestoneStatus;
+   title: text;
+   updatedAt: int;
+ };
+type Metadata = 
+ record {
+   description: text;
+   phase: nat;
+   "service": text;
+ };
+type Health = 
+ record {
+   phase: nat;
+   "service": text;
+   status: text;
+ };
+type EvidenceDecision = 
+ record {
+   at: int;
+   by: principal;
+   outcome: variant {
+              approved;
+              rejected;
+            };
+   remarks: opt text;
+ };
+type EscrowAccount = 
+ record {
+   owner: principal;
+   subaccount: opt blob;
+ };
+type DepositView = 
+ record {
+   blockIndex: nat;
+   depositId: nat;
+ };
+type DepositStatus = 
+ variant {
+   credited: nat;
+   prepared;
+   rejected: DepositRejection;
+   unresolved;
+ };
+type DepositResult = 
+ variant {
+   err: DepositError;
+   ok: DepositView;
+ };
+type DepositRejection = 
+ variant {
+   allowanceExpired;
+   allowanceMissingExpiry;
+   badBurn: record {minBurn: nat;};
+   badFee: record {expectedFee: nat;};
+   createdInFuture: record {ledgerTime: nat64;};
+   generic: record {
+              code: nat;
+              message: text;
+            };
+   insufficientAllowance: record {allowance: nat;};
+   insufficientFunds: record {balance: nat;};
+   tooOld;
+ };
+type DepositPageResult = 
+ variant {
+   err: DepositError;
+   ok: DepositPage;
+ };
+type DepositPage = 
+ record {
+   items: vec Deposit;
+   next: opt nat;
+ };
+type DepositError = 
+ variant {
+   allowanceExpired;
+   allowanceMissingExpiry;
+   anonymous;
+   badBurn: record {minBurn: nat;};
+   badFee: record {expectedFee: nat;};
+   createdInFuture: record {ledgerTime: nat64;};
+   idempotencyConflict;
+   inProgress;
+   insufficientAllowance: record {allowance: nat;};
+   insufficientFunds: record {balance: nat;};
+   invalidAmount;
+   invalidIdempotencyKey;
+   invalidPage;
+   invalidProjectId;
+   ledgerError: record {
+                  code: nat;
+                  message: text;
+                };
+   ledgerLocked;
+   ledgerNotConfigured;
+   notController;
+   notCorporate;
+   notFound;
+   notOwner;
+   projectNotOpen;
+   proposalNotApproved;
+   rejected;
+   temporarilyUnavailable;
+   tooOld;
+   unresolved;
+ };
+type Deposit = 
+ record {
+   amount: nat;
+   attempt: nat;
+   createdAtTime: nat64;
+   fee: opt nat;
+   id: nat;
+   ledger: principal;
+   memo: blob;
+   payer: principal;
+   processing: bool;
+   projectId: nat;
+   reconciledAt: opt int;
+   reconciledBlock: opt nat;
+   reconciledBy: opt principal;
+   status: DepositStatus;
+   transferSends: nat;
+ };
+type Decision = 
+ record {
+   at: int;
+   by: principal;
+   outcome: variant {
+              approved;
+              rejected;
+            };
+ };
+type Category = 
+ variant {
+   community;
+   education;
+   environment;
+   health;
+ };
+type AuthError = 
+ variant {
+   adminAlreadyBootstrapped;
+   alreadyRegistered;
+   anonymous;
+   invalidDisplayName;
+   lastAdmin;
+   notAdmin;
+   notController;
+   unknownUser;
+ };
+service : {
+  approveMilestoneEvidence: (milestoneId: nat, remarks: opt text) ->
+   (MilestoneOutcome);
+  approveMilestonePlan: (proposalId: nat, remarks: opt text) ->
+   (MilestoneOutcome);
+  approveProposal: (proposalId: nat) -> (ProjectOutcome);
+  assignRole: (user: principal, role: Role) -> (Outcome);
+  bootstrapAdmin: (displayName: text) -> (Outcome);
+  cancelProject: (projectId: nat) -> (ProjectOutcome);
+  completeProject: (projectId: nat) -> (ProjectOutcome);
+  configureLedger: (ledger: principal) -> (variant {
+                                             err: DepositError;
+                                             ok;
+                                           });
+  createMilestone: (proposalId: nat, title: text, description: text, amount:
+   nat, sequence: nat) -> (MilestoneIdResult);
+  createProject: (title: text, description: text, location: text, category:
+   Category, fundingGoal: nat, start: int, end: int) -> (ProjectIdResult);
+  deleteMilestone: (milestoneId: nat) -> (MilestoneOutcome);
+  deposit: (projectId: nat, amount: nat, idempotencyKey: blob) ->
+   (DepositResult);
+  finalizeDeposit: (depositId: nat) -> (DepositResult);
+  getCaller: () -> (principal) query;
+  getDeposit: (depositId: nat) -> (opt Deposit) query;
+  getDepositAccount: (projectId: nat) -> (opt EscrowAccount) query;
+  getMetadata: () -> (Metadata) query;
+  getMilestone: (milestoneId: nat) -> (opt Milestone) query;
+  getMilestonePaymentStatus: (milestoneId: nat) ->
+   (opt MilestonePaymentStatus) query;
+  getMilestoneRelease: (milestoneId: nat) -> (opt MilestoneRelease) query;
+  getMyProfile: () -> (opt ProfileView) query;
+  getMyRole: () -> (opt Role) query;
+  getOverallFundingStatistics: () -> (OverallFundingStatistics) query;
+  getPingCount: () -> (nat) query;
+  getProject: (id: nat) -> (opt Project) query;
+  getProjectEscrow: (projectId: nat) -> (opt ProjectEscrow) query;
+  getProjectFundingSummary: (projectId: nat) ->
+   (opt ProjectFundingSummary) query;
+  getProjectTransactionHistory: (projectId: nat, cursor: opt nat, limit: 
+   nat, transactionType: opt TransactionType, transactionStatus:
+   opt TransactionStatus) -> (TransactionPageResult) query;
+  getProposal: (id: nat) -> (opt Proposal) query;
+  getRemainingAvailableEscrow: (projectId: nat) -> (nat) query;
+  getTotalAllocatedMilestoneAmount: (projectId: nat) -> (nat) query;
+  getTotalReleasedMilestoneAmount: (projectId: nat) -> (nat) query;
+  getTransactionDetails: (projectId: nat, transactionId: TransactionId) ->
+   (ProjectTransactionResult) query;
+  health: () -> (Health) query;
+  listApprovedProposals: (cursor: opt nat, limit: nat) ->
+   (ProposalPageResult) query;
+  listDepositsByProject: (projectId: nat, cursor: opt nat, limit: nat) ->
+   (DepositPageResult) query;
+  listMilestonesByProject: (projectId: nat, cursor: opt nat, limit: nat) ->
+   (MilestonePageResult) query;
+  listMilestonesByProposal: (proposalId: nat, cursor: opt nat, limit: 
+   nat) -> (MilestonePageResult) query;
+  listProjects: (cursor: opt nat, limit: nat) -> (ProjectPageResult) query;
+  listProjectsByCorporate: (corporate: principal, cursor: opt nat, limit:
+   nat) -> (ProjectPageResult) query;
+  listProposalsByNgo: (ngo: principal, cursor: opt nat, limit: nat) ->
+   (ProposalPageResult) query;
+  listProposalsByProject: (projectId: nat, cursor: opt nat, limit: nat) ->
+   (ProposalPageResult) query;
+  ping: () -> (nat);
+  reconcileDeposit: (depositId: nat, blockIndex: nat) -> (DepositResult);
+  register: (displayName: text, role: RegistrantRole) -> (Outcome);
+  rejectMilestoneEvidence: (milestoneId: nat, remarks: opt text) ->
+   (MilestoneOutcome);
+  rejectMilestonePlan: (proposalId: nat, remarks: opt text) ->
+   (MilestoneOutcome);
+  rejectProposal: (proposalId: nat) -> (ProjectOutcome);
+  releaseMilestone: (milestoneId: nat) -> (MilestoneReleaseResult);
+  retryMilestoneRelease: (milestoneId: nat) -> (MilestoneReleaseResult);
+  submitMilestoneEvidence: (milestoneId: nat, references: vec text, details:
+   opt text) -> (MilestoneOutcome);
+  submitProposal: (projectId: nat, title: text, description: text, location:
+   text, category: Category, requestedAmount: nat, start: int, end: int) ->
+   (ProjectIdResult);
+  updateMilestone: (milestoneId: nat, title: text, description: text, amount:
+   nat, sequence: nat) -> (MilestoneOutcome);
+}

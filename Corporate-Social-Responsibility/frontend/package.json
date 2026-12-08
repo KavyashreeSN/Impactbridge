@@ -1,0 +1,43 @@
+{
+  "name": "csr-final-project",
+  "version": "1.0.0",
+  "description": "**Tech Stack Detected:**\r - **Framework**: React 18 with Vite build tool\r - **Styling System**: Tailwind CSS with custom design system and utility classes\r - **Icon Library**: React Icons (Feather Icons) - outline style icons\r - **Animation Library**: Framer Motion for smooth interactions and page transitions\r - **Asset Folders**: `public/` for static assets, `src/assets/` for component assets\r - **Font**: Inter (Google Fonts) with fallback to system sans-serif",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "postcss.config.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "preview": "node node_modules/vite/bin/vite.js preview"
+  },
+  "dependencies": {
+    "@dfinity/auth-client": "^3.4.3",
+    "@dfinity/identity": "^3.4.3",
+    "@dfinity/principal": "^3.4.3",
+    "axios": "^1.12.2",
+    "date-fns": "^4.1.0",
+    "framer-motion": "^12.23.22",
+    "jspdf": "^3.0.3",
+    "prop-types": "^15.8.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.5.0",
+    "react-intersection-observer": "^9.16.0",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.14",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.37.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^6.1.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.14",
+    "vite": "^5.4.21"
+  }
+}

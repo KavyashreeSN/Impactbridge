@@ -1,0 +1,337 @@
+// Version: 4.0.0
+type Category__439603434 = {#community; #education; #environment; #health};
+type Category__812367763 = {#community; #education; #environment; #health};
+type Category__880125154 = {#community; #education; #environment; #health};
+type Data__1061330525<K, V> =
+  {var count : Nat__565224867; kvs : [var ?(K, V)]};
+type Decision__371058622 =
+  {at : Int; by : Principal; outcome : {#approved; #rejected}};
+type Decision__59660028 =
+  {at : Int; by : Principal; outcome : {#approved; #rejected}};
+type Decision__978490448 =
+  {at : Int; by : Principal; outcome : {#approved; #rejected}};
+type DepositKey__294441966 = Key__140873684;
+type DepositKey__494061188 =
+  {memo : Blob; payer : Principal; projectId : Nat};
+type DepositRejection__1022969363 =
+  {
+    #allowanceExpired;
+    #allowanceMissingExpiry;
+    #badBurn : {minBurn : Nat};
+    #badFee : {expectedFee : Nat};
+    #createdInFuture : {ledgerTime : Nat64};
+    #generic : {code : Nat; message : Text};
+    #insufficientAllowance : {allowance : Nat};
+    #insufficientFunds : {balance : Nat};
+    #tooOld
+  };
+type DepositRejection__588934268 =
+  {
+    #allowanceExpired;
+    #allowanceMissingExpiry;
+    #badBurn : {minBurn : Nat};
+    #badFee : {expectedFee : Nat};
+    #createdInFuture : {ledgerTime : Nat64};
+    #generic : {code : Nat; message : Text};
+    #insufficientAllowance : {allowance : Nat};
+    #insufficientFunds : {balance : Nat};
+    #tooOld
+  };
+type DepositStatus__1068915948 =
+  {
+    #credited : Nat;
+    #prepared;
+    #rejected : DepositRejection__1022969363;
+    #unresolved
+  };
+type DepositStatus__332346181 =
+  {
+    #credited : Nat;
+    #prepared;
+    #rejected : DepositRejection__588934268;
+    #unresolved
+  };
+type Deposit__327841165 =
+  {
+    amount : Nat;
+    attempt : Nat;
+    createdAtTime : Nat64;
+    fee : ?Nat;
+    id : Nat;
+    ledger : Principal;
+    memo : Blob;
+    payer : Principal;
+    processing : Bool;
+    projectId : Nat;
+    reconciledAt : ?Int;
+    reconciledBlock : ?Nat;
+    reconciledBy : ?Principal;
+    status : DepositStatus__332346181;
+    transferSends : Nat
+  };
+type Deposit__764149610 =
+  {
+    amount : Nat;
+    attempt : Nat;
+    createdAtTime : Nat64;
+    fee : ?Nat;
+    id : Nat;
+    ledger : Principal;
+    memo : Blob;
+    payer : Principal;
+    processing : Bool;
+    projectId : Nat;
+    reconciledAt : ?Int;
+    reconciledBlock : ?Nat;
+    reconciledBy : ?Principal;
+    status : DepositStatus__1068915948;
+    transferSends : Nat
+  };
+type Internal__1060388275<K, V> =
+  {children : [var ?Node__1010487028<K, V>]; data : Data__1061330525<K, V>};
+type Key__140873684 = {memo : Blob; payer : Principal; projectId : Nat};
+type Leaf__8515789<K, V> = {data : Data__1061330525<K, V>};
+type Map__175655829<K, V> = Map__975833162<K, V>;
+type Map__925935234<K, V> =
+  {var root : Node__1010487028<K, V>; var size : Nat__565224867};
+type Map__975833162<K, V> = Map__925935234<K, V>;
+type Nat__565224867 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__413213725 =
+  {
+    directory :
+      {
+        var bootstrapped : Bool;
+        var users : Map__175655829<Principal, Profile__376864071>
+      };
+    foundation : {var pingCount : Nat}
+  };
+type NewActor__434380694 =
+  {
+    directory :
+      {
+        var bootstrapped : Bool;
+        var users : Map__175655829<Principal, Profile__273187866>
+      };
+    escrow :
+      {
+        var blockCredit : Map__175655829<Nat, Nat>;
+        var deposits : Map__175655829<Nat, Deposit__327841165>;
+        var hasIntent : Bool;
+        var idempotency : Map__175655829<DepositKey__494061188, Nat>;
+        var ledger : ?Principal;
+        var nextDepositId : Nat;
+        var projectCredit : Map__175655829<Nat, Nat>
+      };
+    foundation : {var pingCount : Nat};
+    registry :
+      {
+        var nextProjectId : Nat;
+        var nextProposalId : Nat;
+        var projects : Map__175655829<Nat, Project__463800009>;
+        var proposalByProjectOwner :
+          Map__175655829<ProposalSlot__691516855, Nat>;
+        var proposals : Map__175655829<Nat, Proposal__921036211>
+      }
+  };
+type NewActor__464859740 = {foundation : {var pingCount : Nat}};
+type NewActor__683271192 =
+  {
+    directory :
+      {
+        var bootstrapped : Bool;
+        var users : Map__175655829<Principal, Profile__543003937>
+      };
+    foundation : {var pingCount : Nat};
+    registry :
+      {
+        var nextProjectId : Nat;
+        var nextProposalId : Nat;
+        var projects : Map__175655829<Nat, Project__41789350>;
+        var proposalByProjectOwner :
+          Map__175655829<ProposalSlot__467804952, Nat>;
+        var proposals : Map__175655829<Nat, Proposal__743333965>
+      }
+  };
+type Node__1010487028<K, V> =
+  {#internal : Internal__1060388275<K, V>; #leaf : Leaf__8515789<K, V>};
+type OldActor__344430838 = {foundation : {var pingCount : Nat}};
+type OldActor__503980299 = {};
+type OldActor__741574150 =
+  {
+    directory :
+      {
+        var bootstrapped : Bool;
+        var users : Map__175655829<Principal, Profile__543003937>
+      };
+    foundation : {var pingCount : Nat}
+  };
+type OldActor__791663072 =
+  {
+    directory :
+      {
+        var bootstrapped : Bool;
+        var users : Map__175655829<Principal, Profile__273187866>
+      };
+    foundation : {var pingCount : Nat};
+    registry :
+      {
+        var nextProjectId : Nat;
+        var nextProposalId : Nat;
+        var projects : Map__175655829<Nat, Project__463800009>;
+        var proposalByProjectOwner :
+          Map__175655829<ProposalSlot__691516855, Nat>;
+        var proposals : Map__175655829<Nat, Proposal__921036211>
+      }
+  };
+type Profile__273187866 =
+  {displayName : Text; role : {#admin; #corporate; #ngo}};
+type Profile__376864071 =
+  {displayName : Text; role : {#admin; #corporate; #ngo}};
+type Profile__543003937 =
+  {displayName : Text; role : {#admin; #corporate; #ngo}};
+type Profile__615844669 = {displayName : Text; role : Role__679663545};
+type ProjectStatus__1029917670 = {#active; #cancelled; #completed};
+type ProjectStatus__148995709 = {#active; #cancelled; #completed};
+type ProjectStatus__154994675 = {#active; #cancelled; #completed};
+type Project__41789350 =
+  {
+    approvedProposalId : ?Nat;
+    cancelledAt : ?Int;
+    category : Category__812367763;
+    completedAt : ?Int;
+    createdAt : Int;
+    creator : Principal;
+    description : Text;
+    end : Int;
+    fundingGoal : Nat;
+    id : Nat;
+    location : Text;
+    start : Int;
+    status : ProjectStatus__1029917670;
+    title : Text;
+    updatedAt : Int
+  };
+type Project__463800009 =
+  {
+    approvedProposalId : ?Nat;
+    cancelledAt : ?Int;
+    category : Category__439603434;
+    completedAt : ?Int;
+    createdAt : Int;
+    creator : Principal;
+    description : Text;
+    end : Int;
+    fundingGoal : Nat;
+    id : Nat;
+    location : Text;
+    start : Int;
+    status : ProjectStatus__148995709;
+    title : Text;
+    updatedAt : Int
+  };
+type Project__555744494 =
+  {
+    approvedProposalId : ?Nat;
+    cancelledAt : ?Int;
+    category : Category__880125154;
+    completedAt : ?Int;
+    createdAt : Int;
+    creator : Principal;
+    description : Text;
+    end : Int;
+    fundingGoal : Nat;
+    id : Nat;
+    location : Text;
+    start : Int;
+    status : ProjectStatus__154994675;
+    title : Text;
+    updatedAt : Int
+  };
+type ProposalSlot__467804952 = {owner : Principal; projectId : Nat};
+type ProposalSlot__691516855 = {owner : Principal; projectId : Nat};
+type ProposalStatus__628213042 = {#approved; #proposed; #rejected};
+type ProposalStatus__728312456 = {#approved; #proposed; #rejected};
+type ProposalStatus__902503596 = {#approved; #proposed; #rejected};
+type Proposal__579039857 =
+  {
+    category : Category__880125154;
+    createdAt : Int;
+    decision : ?Decision__978490448;
+    description : Text;
+    end : Int;
+    id : Nat;
+    location : Text;
+    owner : Principal;
+    projectId : Nat;
+    requestedAmount : Nat;
+    start : Int;
+    status : ProposalStatus__628213042;
+    title : Text
+  };
+type Proposal__743333965 =
+  {
+    category : Category__812367763;
+    createdAt : Int;
+    decision : ?Decision__59660028;
+    description : Text;
+    end : Int;
+    id : Nat;
+    location : Text;
+    owner : Principal;
+    projectId : Nat;
+    requestedAmount : Nat;
+    start : Int;
+    status : ProposalStatus__728312456;
+    title : Text
+  };
+type Proposal__921036211 =
+  {
+    category : Category__439603434;
+    createdAt : Int;
+    decision : ?Decision__371058622;
+    description : Text;
+    end : Int;
+    id : Nat;
+    location : Text;
+    owner : Principal;
+    projectId : Nat;
+    requestedAmount : Nat;
+    start : Int;
+    status : ProposalStatus__902503596;
+    title : Text
+  };
+type Role__679663545 = {#admin; #corporate; #ngo};
+type Slot__951657824 = {owner : Principal; projectId : Nat};
+{
+  "20261121_152244" : (_old : OldActor__503980299) -> NewActor__464859740;
+  "20261121_164053" : (old : OldActor__344430838) -> NewActor__413213725;
+  "20261121_173000" : (old : OldActor__741574150) -> NewActor__683271192;
+  "20261121_231000" : (old : OldActor__791663072) -> NewActor__434380694
+}
+actor  {
+  stable directory :
+    {
+      var bootstrapped : Bool;
+      var users : Map__175655829<Principal, Profile__615844669>
+    };
+  stable escrow :
+    {
+      var blockCredit : Map__175655829<Nat, Nat>;
+      var deposits : Map__175655829<Nat, Deposit__764149610>;
+      var hasIntent : Bool;
+      var idempotency : Map__175655829<DepositKey__294441966, Nat>;
+      var ledger : ?Principal;
+      var nextDepositId : Nat;
+      var projectCredit : Map__175655829<Nat, Nat>
+    };
+  stable foundation : {var pingCount : Nat};
+  stable registry :
+    {
+      var nextProjectId : Nat;
+      var nextProposalId : Nat;
+      var projects : Map__175655829<Nat, Project__555744494>;
+      var proposalByProjectOwner : Map__175655829<Slot__951657824, Nat>;
+      var proposals : Map__175655829<Nat, Proposal__579039857>
+    }
+};

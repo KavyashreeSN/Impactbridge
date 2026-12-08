@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://github.com/dfinity/icp-cli/raw/refs/tags/v1.3.0/docs/schemas/icp-yaml-schema.json
+
+# Phase 4 backend plus a local ICRC ledger for development.
+# The ledger below is the public ICRC ledger suite, not the mainnet ICP ledger.
+# Deposits pull from an allowance. Approval of a proposal does not move tokens.
+# The existing React application is not part of this project.
+canisters:
+  - name: backend
+    recipe:
+      type: "@dfinity/motoko@v5.1.0"
+  - name: icrc1_ledger
+    build:
+      steps:
+        - type: pre-built
+          url: https://github.com/dfinity/ic/releases/download/ledger-suite-icrc-2026-03-09/ic-icrc1-ledger.wasm.gz
+          sha256: 354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a
+    init_args:
+      path: icrc1_ledger_init.args
+      format: candid
+    upgrade_args:
+      value: "(variant { Upgrade = null })"
+      format: candid
